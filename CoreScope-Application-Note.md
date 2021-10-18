@@ -1,5 +1,5 @@
-SRS CoreScope Application Note
-==============================
+CoreScope Application Note
+==========================
 
 The CoreScope application combines the gNodeB and UE components of
 srsRAN for the purposes of exercising 5G core networks, without the need
