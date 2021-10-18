@@ -257,6 +257,66 @@ This API code is already provided in the
 These applications can be used to spawn UEs and gNBs while CoreScope is
 running to excercise the core as per the users needs.
 
+## UE Configuration
+
+UEs are created via the API (OpenAPI), which is provided by Corescope on localhost:8000. 
+A tester Python script to spawn UEs can be found in `/$HOME/corescope/examples/corescope-api-client/corescope-tester.py`. 
+We already provide you the Python API code including an example script in: `/corescope/examples/corescope-api-client/`.
+
+### Optional: Generate Python code. 
+
+The Python API code can by generated with [openapi-python-client](https://github.com/openapi-generators/openapi-python-client) and the following command. 
+```bash
+openapi-python-client generate --url http://localhost:8000/api-docs/oas-3.0.0.json
+```
+
+#### USIM Configuration
+
+The test script can be modified to adjust USIM parameters.
+Enter valid credentials to attach to the mobile network.
+
+```
+ue_args.usim = dto_ue_args.DtoUeUsimArgs(
+    # mode: Union[Unset, str] = "soft"
+    # algo: Union[Unset, str] = "mil"
+    # using_op: Union[Unset, bool] = False
+    # op: Union[Unset, str] = ""
+    # opc: Union[Unset, str] = "63bfa50ee6523365ff14c1f45f88737d"
+    # imsi: Union[Unset, str] = "001010123456780"
+    # imei: Union[Unset, str] = "353490069873310"
+    # k: Union[Unset, str] = "00112233445566778899aabbccddeeff"
+    # pin: Union[Unset, str] = ""
+    # reader: Union[Unset, str] = ""
+)
+```
+
+#### APN Configuration
+
+Parameters important for the NAS, such as APN configuration can be adjusted aswell.
+The core network might require specific APN settings. Uncomment and edit the following lines:
+
+```
+ue_args.nas_5g = dto_ue_args.DtoUeNas5gArgs(
+    # force_imsi_attach: Union[Unset, bool] = False
+    # eia: Union[Unset, str] = "1, 2"
+    # eea: Union[Unset, str] = "0, 1, 2"
+    # pdu_sessions: Union[Unset, List[DtoUeNasPduSessionArgs]] = UNSET
+    # ia5g: Union[Unset, str] = "1, 2"
+    # ea5g: Union[Unset, str] = "0, 1, 2"
+)
+ue_args.nas_5g.pdu_sessions = list()
+
+pdu_session_1 = dto_ue_nas_pdu_session_args.DtoUeNasPduSessionArgs()
+pdu_session_1.apn_name = "internet"
+ue_args.nas_5g.pdu_sessions.append(pdu_session_1)
+```
+
+#### Adding the UE
+
+```
+add_ue_data: Response[dto_ue_id.DtoUeId] = create_ue.sync_detailed(
+    client=client, gnb_id=0, json_body=ue_args)
+```
 
 Limitations
 -----------
