@@ -186,6 +186,7 @@ like the following:
 
     client = Client(base_url="http://127.0.0.1:8000", timeout=5)
 
+
 The tester can now be run:
 
     ./corescope-tester.py 
@@ -255,6 +256,7 @@ This API code is already provided in the
 
 These applications can be used to spawn UEs and gNBs while CoreScope is
 running to excercise the core as per the users needs.
+
 
 Limitations
 -----------
