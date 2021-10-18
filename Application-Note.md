@@ -101,7 +101,7 @@ PLMN and TAC.
 First, copy the configuration file to your home folder:
 
     corescope$ mkdir -p $HOME/.config/srsran
-    corescope$ cp ./corescope/corescope.conf.example $HOME/.config/srsran/CoreScope.conf
+    corescope$ cp ./corescope/corescope.conf.example $HOME/.config/srsran/corescope.conf
 
 The following addresses should be used for the AMF, N1C and GTP:
 
