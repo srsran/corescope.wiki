@@ -1,6 +1,3 @@
-CoreScope Application Note
-==========================
-
 The CoreScope application combines the gNodeB and UE components of
 srsRAN for the purposes of exercising 5G core networks, without the need
 for RF-hardware. It does this by emulating control and data RAN traffic
@@ -21,7 +18,7 @@ Introduction
 ------------
 
 In this application note we will connect CoreScope to a 3rd-party 5G
-core, namely Open5GS, to excercise and test the core. We will do this
+core, namely Open5GS, to exercise and test the core. We will do this
 without RF-hardware, and use Open5GS in a virtual environment. All of
 this will be done locally, on one machine.
 
@@ -31,7 +28,7 @@ Dependencies & 3rd Party Applications
 CoreScope requires both OAT++ and srsRAN, as well as their associated
 dependencies to run correctly. The process for downloading and
 installing these will be detailed here. OAT++ will need to be installed
-before CoreScope, as it is required for CoreScope to complile correctly.
+before CoreScope, as it is required for CoreScope to compile correctly.
 
 Details on how to download and install Open5GS can be found
 [here](https://kkohls.org/guides_open5gs.html). Note for this
@@ -74,7 +71,7 @@ required to have srsRAN pre-installed before building CoreScope. If you
 already have srsRAN installed then it is recommended that you either run
 CoreScope from the build folder (i.e. do not install it), or else create
 a local install for CoreScope. This stops any possible conflicts with
-other installations of srsRAN. For this example we will be runnning
+other installations of srsRAN. For this example we will be running
 CoreScope from within the build folder.
 
 To download and build CoreScope use the following commands:
@@ -143,15 +140,15 @@ CoreScope is now configured to test the core.
 Testing the Core
 ----------------
 
-To excercise the core network using CoreScope, Open5GS needs to be
-running on the VM, corescope should then be run from your local machine.
+To exercise the core network using CoreScope, Open5GS needs to be
+running on the VM, CoreScope should then be run from your local machine.
 It will automatically connect to the core. Once the connection has been
 made tests can be run to exercise the core.
 
 ### Running CoreScope
 
 First make sure the core is running. If not, CoreScope will be unable to
-attach.
+register.
 
 To run CoreScope, navigate to the build folder and run CoreScope with
 the following command:
@@ -187,7 +184,7 @@ Now configure the application so that is uses the correct IP for the
 core. This is done on **line 13** of the source code, it should look
 like the following:
 
-    client = Client(base_url="http://192.168.56.1:8000", timeout=5)
+    client = Client(base_url="http://127.0.0.1:8000", timeout=5)
 
 The tester can now be run:
 
