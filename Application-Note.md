@@ -58,7 +58,7 @@ downloaded and installed with the following commands:
     cmake ..
     sudo make install
 
-### CoreScope
+### CoreScope Installation
 
 To install CoreScope you will need to install these dependencies first,
 and make sure they are up to date:
@@ -88,7 +88,7 @@ following flag to the `cmake` command:
 
     cmake .. -DCMAKE_INSTALL_PREFIX=~/<install location>
 
-### CoreScope
+### CoreScope Configuration
 
 To configure CoreScope changes need to be made to the configuration
 file. The AMF, N1C and GTP addresses need to be chnaged, as well as the
