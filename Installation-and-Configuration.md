@@ -106,7 +106,7 @@ The CoreScope configuration file should then look like the following:
     n1c_bind_addr = 192.168.56.1
     #####################################################################
 
-## UE Configuration
+## UE Configuration (via API)
 
 UEs are created via the API (OpenAPI), which is provided by Corescope on localhost:8000. 
 
@@ -116,50 +116,29 @@ A tester Python script to spawn UEs can be found in:
 
 Using this script is outlined further in this [application note](Application-Note).
 
+### Swagger UI
+CoreScope has an integrated Web UI through the use of OAT++ and the
+Swagger module. This allows users to explore the complete functionality
+of CoreScope and view live reports of metrics.
 
-## USIM Configuration
+It can be accessed via your web broswer by visiting
+`http://localhost:8000/swagger/ui` while CoreScope is running.
 
-The test script can be modified to adjust USIM parameters.
-Enter valid credentials to attach to the mobile network.
+The following functions are currently supported:
 
-```
-ue_args.usim = dto_ue_args.DtoUeUsimArgs(
-    # mode: Union[Unset, str] = "soft"
-    # algo: Union[Unset, str] = "mil"
-    # using_op: Union[Unset, bool] = False
-    # op: Union[Unset, str] = ""
-    # opc: Union[Unset, str] = "63bfa50ee6523365ff14c1f45f88737d"
-    # imsi: Union[Unset, str] = "001010123456780"
-    # imei: Union[Unset, str] = "353490069873310"
-    # k: Union[Unset, str] = "00112233445566778899aabbccddeeff"
-    # pin: Union[Unset, str] = ""
-    # reader: Union[Unset, str] = ""
-)
-```
+-   **GET/corescope​/api​/gnb​/{gnbId}​/status** =\> Get gNodeB status
+    by gnbID
+-   **GET/corescope​/api​/gnb​/{gnbId}​/config** =\> Get gNodeB
+    current configuration by gnbID
+-   **POST/corescope​/api​/gnb​/{gnbId}​/ue** =\> Create a UE at a
+    gNodeB.
+-   **GET/corescope​/api​/gnb​/{gnbId}​/ue​/{ueId}** =\> Gets the
+    current UE configuration
+-   **GET/corescope​/api​/gnb​/{gnbId}​/ue​/{ueId}​/status** =\> Gets
+    the current UE status
+-   **PUT/corescope​/api​/gnb​/{gnbId}​/ue​/{ueId}​/status** =\>
+    Update UE Status (Switch on and off)
 
-## APN Configuration
-Parameters important for the NAS, such as APN configuration can be adjusted aswell.
-The core network might require specific APN settings. Uncomment and edit the following lines:
+When you launch the UI you should see the following:
 
-```
-ue_args.nas_5g = dto_ue_args.DtoUeNas5gArgs(
-    # force_imsi_attach: Union[Unset, bool] = False
-    # eia: Union[Unset, str] = "1, 2"
-    # eea: Union[Unset, str] = "0, 1, 2"
-    # pdu_sessions: Union[Unset, List[DtoUeNasPduSessionArgs]] = UNSET
-    # ia5g: Union[Unset, str] = "1, 2"
-    # ea5g: Union[Unset, str] = "0, 1, 2"
-)
-ue_args.nas_5g.pdu_sessions = list()
-
-pdu_session_1 = dto_ue_nas_pdu_session_args.DtoUeNasPduSessionArgs()
-pdu_session_1.apn_name = "internet"
-ue_args.nas_5g.pdu_sessions.append(pdu_session_1)
-```
-
-## Optional: Generate Python code. 
-
-The Python API code can by generated with [openapi-python-client](https://github.com/openapi-generators/openapi-python-client) and the following command. 
-```bash
-openapi-python-client generate --url http://localhost:8000/api-docs/oas-3.0.0.json
-```
+<img src=".imgs/swagger_ui.png" alt="swagger_ui" width="800"/>
