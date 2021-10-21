@@ -20,7 +20,7 @@ The following addresses should be used for the AMF, N1C and GTP:
 
 > **Note:**
 >
->   You can find these values using **ifconfig** and taking the IPs from the relvent network adapters. 
+>   You can find these values using **ifconfig** and taking the IPs from the relevant network adapters. 
 
 The PLMN and TAC also need to be changed in the config file to match the
 values used in the Core. The following uses example values.
@@ -47,17 +47,17 @@ The CoreScope configuration file should then look like the following:
 
 # UE Configuration (via API)
 
-UEs are created via the API (OpenAPI), which is provided by Corescope on localhost:8000. 
+UEs are created via the API (OpenAPI), which is provided by CoreScope on localhost:8000. 
 For more information see the [API description ](#API).
 
-Exemplary, a tester Python script to spawn UEs can be found in: 
+An example test script for spawning UEs can be found here: 
 
 `/$HOME/corescope/examples/corescope-api-client/corescope-tester.py`. 
 
 Using this script is outlined further in this [application note](Application-Note).
 
 # API 
-Corescope provides you with an API that on can be launched on localhost:8000. This allows users to
+CoreScope provides you with an API that on can be launched on localhost:8000. This allows users to
 explore the complete functionality of CoreScope and view live reports of metrics.
 Different methods can be used to access the API. 
 
@@ -65,7 +65,7 @@ Different methods can be used to access the API.
 CoreScope has an integrated Web UI through the use of OAT++ and the
 Swagger module. 
 
-It can be accessed via your web broswer by visiting
+It can be accessed via your web browser by visiting
 `http://localhost:8000/swagger/ui` while CoreScope is running.
 
 The following functions are currently supported:
@@ -100,4 +100,4 @@ This API code is already provided in the
 `/corescope/examples/corescope-api-client` folder.
 
 These applications can be used to spawn UEs and gNBs while CoreScope is
-running to excercise the core as per the users needs.
+running to exercise the core as per the users needs.
