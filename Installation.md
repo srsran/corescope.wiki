@@ -1,4 +1,3 @@
-# Installing
 This section of documentation will outline how to download and install CoreScope. 
 
 ## Dependencies
