@@ -137,11 +137,14 @@ ue_args.log = dto_ue_args.DtoUeLogArgs()
 ue_args.log.filename = "/tmp/corescope.log"
 ```
 
+5. The UE is added via the API call, like the following.  
 
 ```
 add_ue_data: Response[dto_ue_id.DtoUeId] = create_ue.sync_detailed(
     client=client, gnb_id=0, json_body=ue_args)
 ```
+
+Once, you have configured the UE parameters matching your needs, you can run the tester script. 
 
 ### Running the tester script
 The tester can now be run:
