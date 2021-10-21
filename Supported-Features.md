@@ -3,12 +3,12 @@ The application creates one or more UE with a stable data connection to a 5G cor
 
 Application:
 * gNodeB component with NGAP and GTPU
-  * connects to Core Network tested with Open5Gs
+  * Tested with Open5GS
 * multiple independent UE
-  * connecting to Core Network via gNodeB component
+  * Connecting to Core Network via gNodeB component
   * IP interface
-  * per-UE USIM configuration
-  * full-rate bidirectional data transfer
+  * Per-UE USIM configuration
+  * Full-rate bidirectional data transfer
  
 5G NAS Procedures:
 * Registration procedure
