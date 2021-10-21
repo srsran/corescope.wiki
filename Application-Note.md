@@ -75,9 +75,11 @@ like the following:
 
 
 #### Configuring and adding a UE
-Exemplary, we add a UE in the lines 21-93 of the corescope-tester.py. We create the UE arguments, that configure a UE. The UE arguments use `usim`, `nas_5g`, `gw`, `pcap`, and `log` arguments. In most cases, we use the default parameters, that are set via the API description. However, in special cases, those parameters must be adjusted. 
+Here we add a UE in the lines 21-93 of the corescope-tester.py and create the UE arguments, to configure it. The UE arguments use `usim`, `nas_5g`, `gw`, `pcap`, and `log`. In most cases, we use the default parameters, that are set via the API description. However, in special cases, those parameters must be adjusted. 
 
-1. We configure the USIM parameters. Those parameters must be match the parameters set in the network's UDM function.  
+The following steps are taken when configuring and adding a UE: 
+
+1. Configure the USIM parameters. These must match the parameters set in the network's UDM function.  
 ```
 # usim args
 ue_args.usim = dto_ue_args.DtoUeUsimArgs(
@@ -94,7 +96,7 @@ ue_args.usim = dto_ue_args.DtoUeUsimArgs(
 )
 ```
 
-2. We set the NAS 5G parameters. The important parameter is the APN which must match with the configuration of the core network. 
+2. Set the NAS 5G parameters. The important parameter is the APN, which must match with the configuration of the core network. 
 
 ```
 # nas args
@@ -124,7 +126,7 @@ ue_args.gw = dto_ue_args.DtoUeGwArgs(
 )
 
 ```
-4. The pcap parameters allow you to write a pcap on the NAS layer (decrypted). Logs allow you to write a log file specific for each UE. If you use the same filename which is set in the corescope.conf all logs are written to the same file. 
+4. The pcap parameters allow you to write a pcap on the NAS layer (decrypted). Logs allow you to write a log file specific for each UE. Using the same filename will write both pcaps to the same file. 
 
 ```
 # pcap args
@@ -137,24 +139,27 @@ ue_args.log = dto_ue_args.DtoUeLogArgs()
 ue_args.log.filename = "/tmp/corescope.log"
 ```
 
-5. The UE is added via the API call, like the following.  
+5. The UE is added via the API call, similarly to the following:  
 
 ```
 add_ue_data: Response[dto_ue_id.DtoUeId] = create_ue.sync_detailed(
     client=client, gnb_id=0, json_body=ue_args)
 ```
 
-Once, you have configured the UE parameters matching your needs, you can run the tester script. 
+Once, you have configured the UE parameters as needed, you can run the tester script. 
 
 ### Running the tester script
 The tester can now be run:
 
     ./corescope-tester.py 
 
-This application is an examplary usage of the CoreScope API. It adds a single UE to corescope, starts the registration procedure and subsequently performs a ping using the added tun/tap interface. 
+This application is an exemplary usage of the CoreScope API. It adds a single UE to corescope, starts the registration procedure and subsequently performs a ping using the added tun/tap interface. 
 
+CoreScope will automatically add a TUN/TAP interface for each
+successfully connected UE, which then allows it to send traffic to the
+network.
 
-You should see the following in the console once the test has run
+You should see the following output in the console once the test has run
 successfully:
 
     Adding UE
@@ -171,9 +176,7 @@ successfully:
     rtt min/avg/max/mdev = 0.460/0.534/0.601/0.057 ms
     Sleeping for a while
 
-CoreScope will automatically add a TUN/TAP interface for each
-successfully connected UE, which then allows it to send traffic to the
-network.
+
 
 
 
