@@ -3,7 +3,13 @@
 ---
 # CoreScope Wiki
 
-Welcome to the CoreScope wiki! Checkout the following documentation sections to get started with CoreScope: 
+Welcome to the CoreScope wiki! 
+
+CoreScope combines gNodeB and UE components without any radio transmission. It behaves like a UE and exposes an IP interface, but to the core network side, it directly connects to the AMF and UPF via the gNodeB.
+
+The aim of the project is to connect the existing components of the UE and gNodeB, to provide a convenient tool for testing 5G Core setups without the hassle of setting up a RAN infrastructure.
+
+Checkout the following documentation sections to get started with CoreScope: 
 
 - Read about installing and configuring CoreScope [here](Installation-and-Configuration)
 
