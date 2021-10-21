@@ -116,10 +116,14 @@ A tester Python script to spawn UEs can be found in:
 
 Using this script is outlined further in this [application note](Application-Note).
 
+## API 
+Corescope provides you an API that on localhost:8000. This allows users to
+explore the complete functionality of CoreScope and view live reports of metrics.
+Different methods can be used to access the API. 
+
 ### Swagger UI
 CoreScope has an integrated Web UI through the use of OAT++ and the
-Swagger module. This allows users to explore the complete functionality
-of CoreScope and view live reports of metrics.
+Swagger module. 
 
 It can be accessed via your web broswer by visiting
 `http://localhost:8000/swagger/ui` while CoreScope is running.
@@ -142,3 +146,21 @@ The following functions are currently supported:
 When you launch the UI you should see the following:
 
 <img src=".imgs/swagger_ui.png" alt="swagger_ui" width="800"/>
+
+## Code Generation 
+Python API for CoreScope can be generated with the
+[openapi-python-client](https://github.com/openapi-generators/openapi-python-client).
+
+With CoreScope running, the following command can be used to generate
+the code:
+
+    openapi-python-client generate --url http://localhost:8000/api-docs/oas-3.0.0.json
+
+This API code is already provided in the
+`/corescope/examples/corescope-api-client` folder.
+
+These applications can be used to spawn UEs and gNBs while CoreScope is
+running to excercise the core as per the users needs.
+
+
+
