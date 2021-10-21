@@ -57,7 +57,7 @@ Exemplary, a tester Python script to spawn UEs can be found in:
 Using this script is outlined further in this [application note](Application-Note).
 
 # API 
-Corescope provides you an API that on localhost:8000. This allows users to
+Corescope provides you with an API that on can be launched on localhost:8000. This allows users to
 explore the complete functionality of CoreScope and view live reports of metrics.
 Different methods can be used to access the API. 
 
