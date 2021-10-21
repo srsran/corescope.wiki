@@ -1,5 +1,3 @@
-## CoreScope Configuration
-
 To configure CoreScope changes need to be made to the configuration
 file. The AMF, N1C and GTP addresses need to be changed, as well as the
 PLMN and TAC.
