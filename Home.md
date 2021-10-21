@@ -11,10 +11,12 @@ The aim of the project is to connect the existing components of the UE and gNode
 
 Checkout the following documentation sections to get started with CoreScope: 
 
-- Read about installing and configuring CoreScope [here](Installation-and-Configuration)
+- Read about how to install CoreScope [here](Installation)
+
+- See examples of how to configure CoreScope [here](Configuration)
 
 - Supported features can be found [here](Supported-Features)
 
-- Learn about using CoreScope and its APIs [here](Application-Note).  
+- Learn about using CoreScope and its APIs [here](Application-Note) 
 
 For support and troubleshooting head to the [mailing list](https://lists.srsran.com/mailman/listinfo/srsran-users)
