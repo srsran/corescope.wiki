@@ -74,6 +74,76 @@ like the following:
     client = Client(base_url="http://127.0.0.1:8000", timeout=5)
 
 
+#### Configuring and adding a UE
+Exemplary, we add a UE in the lines 21-93 of the corescope-tester.py. We create the UE arguments, that configure a UE. The UE arguments use `usim`, `nas_5g`, `gw`, `pcap`, and `log` arguments. In most cases, we use the default parameters, that are set via the API description. However, in special cases, those parameters must be adjusted. 
+
+1. We configure the USIM parameters. Those parameters must be match the parameters set in the network's UDM function.  
+```
+# usim args
+ue_args.usim = dto_ue_args.DtoUeUsimArgs(
+    # mode: Union[Unset, str] = "soft"
+    # algo: Union[Unset, str] = "mil"
+    # using_op: Union[Unset, bool] = False
+    # op: Union[Unset, str] = ""
+    # opc: Union[Unset, str] = "63bfa50ee6523365ff14c1f45f88737d"
+    # imsi: Union[Unset, str] = "001010123456780"
+    # imei: Union[Unset, str] = "353490069873310"
+    # k: Union[Unset, str] = "00112233445566778899aabbccddeeff"
+    # pin: Union[Unset, str] = ""
+    # reader: Union[Unset, str] = ""
+)
+```
+
+2. We set the NAS 5G parameters. The important parameter is the APN which must match with the configuration of the core network. 
+
+```
+# nas args
+ue_args.nas_5g = dto_ue_args.DtoUeNas5gArgs(
+    # force_imsi_attach: Union[Unset, bool] = False
+    # eia: Union[Unset, str] = "1, 2"
+    # eea: Union[Unset, str] = "0, 1, 2"
+    # pdu_sessions: Union[Unset, List[DtoUeNasPduSessionArgs]] = UNSET
+    # ia5g: Union[Unset, str] = "1, 2"
+    # ea5g: Union[Unset, str] = "0, 1, 2"
+)
+ue_args.nas_5g.pdu_sessions = list()
+
+pdu_session_1 = dto_ue_nas_pdu_session_args.DtoUeNasPduSessionArgs()
+pdu_session_1.apn_name = "internet"
+ue_args.nas_5g.pdu_sessions.append(pdu_session_1)
+```
+
+3. The GW configuration allows you to set the local configuration of the TUN/TAP interface, e.g., the name of the interface and subnet mask. 
+
+```
+# gw args
+ue_args.gw = dto_ue_args.DtoUeGwArgs(
+    # tun_dev_name=ue_tun_interface,
+    # netns=ue_tun_interface,
+    # tun_dev_netmask="255.255.255.0"
+)
+
+```
+4. The pcap parameters allow you to write a pcap on the NAS layer (decrypted). Logs allow you to write a log file specific for each UE. If you use the same filename which is set in the corescope.conf all logs are written to the same file. 
+
+```
+# pcap args
+ue_args.pcap = dto_ue_args.DtoUePcapArgs(
+    # enable=False,
+    # filename=""
+)
+# log args
+ue_args.log = dto_ue_args.DtoUeLogArgs()
+ue_args.log.filename = "/tmp/corescope.log"
+```
+
+
+```
+add_ue_data: Response[dto_ue_id.DtoUeId] = create_ue.sync_detailed(
+    client=client, gnb_id=0, json_body=ue_args)
+```
+
+### Running the tester script
 The tester can now be run:
 
     ./corescope-tester.py 
@@ -102,56 +172,6 @@ CoreScope will automatically add a TUN/TAP interface for each
 successfully connected UE, which then allows it to send traffic to the
 network.
 
-## Swagger UI
-CoreScope has an integrated Web UI through the use of OAT++ and the
-Swagger module. This allows users to explore the complete functionality
-of CoreScope and view live reports of metrics.
 
-It can be accessed via your web broswer by visiting
-`http://localhost:8000/swagger/ui` while CoreScope is running.
-
-The following functions are currently supported:
-
--   **GET/corescope​/api​/gnb​/{gnbId}​/status** =\> Get gNodeB status
-    by gnbID
--   **GET/corescope​/api​/gnb​/{gnbId}​/config** =\> Get gNodeB
-    current configuration by gnbID
--   **POST/corescope​/api​/gnb​/{gnbId}​/ue** =\> Create a UE at a
-    gNodeB.
--   **GET/corescope​/api​/gnb​/{gnbId}​/ue​/{ueId}** =\> Gets the
-    current UE configuration
--   **GET/corescope​/api​/gnb​/{gnbId}​/ue​/{ueId}​/status** =\> Gets
-    the current UE status
--   **PUT/corescope​/api​/gnb​/{gnbId}​/ue​/{ueId}​/status** =\>
-    Update UE Status (Switch on and off)
-
-When you launch the UI you should see the following:
-
-<img src=".imgs/swagger_ui.png" alt="ui" width="800"/>
-
-
-## Further Functionality
-Python API for CoreScope can be generated with the
-[openapi-python-client](https://github.com/openapi-generators/openapi-python-client).
-
-With the WebUI running, the following command can be used to generate
-the code:
-
-    openapi-python-client generate --url http://localhost:8000/api-docs/oas-3.0.0.json
-
-This API code is already provided in the
-`/corescope/examples/corescope-api-client` folder.
-
-These applications can be used to spawn UEs and gNBs while CoreScope is
-running to excercise the core as per the users needs.
-
-## Adding the UE
-
-{NEED TO EXPLAIN THIS}
-
-```
-add_ue_data: Response[dto_ue_id.DtoUeId] = create_ue.sync_detailed(
-    client=client, gnb_id=0, json_body=ue_args)
-```
 
 
