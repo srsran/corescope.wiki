@@ -78,6 +78,7 @@ The tester can now be run:
 
     ./corescope-tester.py 
 
+This application is an examplary usage of the CoreScope API. It adds a single UE to corescope, starts the registration procedure and subsequently performs a ping using the added tun/tap interface. 
 
 
 You should see the following in the console once the test has run
@@ -144,22 +145,13 @@ This API code is already provided in the
 These applications can be used to spawn UEs and gNBs while CoreScope is
 running to excercise the core as per the users needs.
 
-## Optional: Generate Python code. 
-
-The Python API code can by generated with [openapi-python-client](https://github.com/openapi-generators/openapi-python-client) and the following command. 
-```bash
-openapi-python-client generate --url http://localhost:8000/api-docs/oas-3.0.0.json
-```
-
 ## Adding the UE
+
+{NEED TO EXPLAIN THIS}
 
 ```
 add_ue_data: Response[dto_ue_id.DtoUeId] = create_ue.sync_detailed(
     client=client, gnb_id=0, json_body=ue_args)
 ```
 
-Limitations
------------
 
-Troubleshooting
----------------

@@ -1,11 +1,14 @@
+<img src=".imgs/LogoSRS.png" alt="SRSlogo"/>
+
+---
 # CoreScope Wiki
 
-<img src=".imgs/LogoSRS.png" alt="SRSlogo/>
+Welcome to the CoreScope wiki! Checkout the following documentation sections to get started with CoreScope: 
 
-Welcome to the CoreScope wiki! 
+- Read about installing and configuring CoreScope [here](Installation-and-Configuration)
 
-You can read about installing and configuring CoreScope [here](Installation-and-Configuration)
+- Supported features can be found [here](Supported-Features)
 
-A list of supported features can be found [here](Supported-Features)
+- Learn about using CoreScope and its APIs [here](Application-Note).  
 
-You can learn about using CoreScope and out example testing script [here](Application-Note).  
+For support and troubleshooting head to the [mailing list](https://lists.srsran.com/mailman/listinfo/srsran-users)

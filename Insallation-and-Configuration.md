@@ -1,5 +1,6 @@
 # Installing and Configuring CoreScope
 
+This section of documentation will outline how to download, install and configure CoreScope. 
 
 ## Dependencies
 CoreScope requires both OAT++ and srsRAN, as well as their associated
@@ -89,8 +90,6 @@ values used in the Core. The following uses example values.
 -   **MCC:** 901
 -   **MNC:** 70
 
-These values are taken from the core being tested.
-
 The CoreScope configuration file should then look like the following:
 
     #####################################################################
@@ -110,11 +109,13 @@ The CoreScope configuration file should then look like the following:
 ## UE Configuration
 
 UEs are created via the API (OpenAPI), which is provided by Corescope on localhost:8000. 
+
 A tester Python script to spawn UEs can be found in: 
+
 `/$HOME/corescope/examples/corescope-api-client/corescope-tester.py`. 
 
-We already provide you the Python API code including an example script in: 
-`/corescope/examples/corescope-api-client/`.
+Using this script is outlined further in this [application note](Application-Note).
+
 
 ## USIM Configuration
 
@@ -154,4 +155,11 @@ ue_args.nas_5g.pdu_sessions = list()
 pdu_session_1 = dto_ue_nas_pdu_session_args.DtoUeNasPduSessionArgs()
 pdu_session_1.apn_name = "internet"
 ue_args.nas_5g.pdu_sessions.append(pdu_session_1)
+```
+
+## Optional: Generate Python code. 
+
+The Python API code can by generated with [openapi-python-client](https://github.com/openapi-generators/openapi-python-client) and the following command. 
+```bash
+openapi-python-client generate --url http://localhost:8000/api-docs/oas-3.0.0.json
 ```
