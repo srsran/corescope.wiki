@@ -1,3 +1,4 @@
+# Supported Features
 The application creates one or more UE with a stable data connection to a 5G core network. The following features are supported:
 
 Application:
@@ -24,3 +25,7 @@ NGAP Procedures:
 
 Configuration:
 + `corescope.conf` Configure gNodeB parameters and general settings
+
+# Limitations 
+
+{TO DO}
