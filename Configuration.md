@@ -45,22 +45,23 @@ The CoreScope configuration file should then look like the following:
     n1c_bind_addr = 192.168.56.1
     #####################################################################
 
-## UE Configuration (via API)
+# UE Configuration (via API)
 
 UEs are created via the API (OpenAPI), which is provided by Corescope on localhost:8000. 
+For more information see the [API description ](#API).
 
-A tester Python script to spawn UEs can be found in: 
+Exemplary, a tester Python script to spawn UEs can be found in: 
 
 `/$HOME/corescope/examples/corescope-api-client/corescope-tester.py`. 
 
 Using this script is outlined further in this [application note](Application-Note).
 
-## API 
+# API 
 Corescope provides you an API that on localhost:8000. This allows users to
 explore the complete functionality of CoreScope and view live reports of metrics.
 Different methods can be used to access the API. 
 
-### Swagger UI
+## Swagger UI
 CoreScope has an integrated Web UI through the use of OAT++ and the
 Swagger module. 
 
@@ -86,7 +87,7 @@ When you launch the UI you should see the following:
 
 <img src=".imgs/swagger_ui.png" alt="swagger_ui" width="800"/>
 
-### Code Generation 
+## Code Generation 
 Python API for CoreScope can be generated with the
 [openapi-python-client](https://github.com/openapi-generators/openapi-python-client).
 
