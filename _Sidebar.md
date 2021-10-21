@@ -1,10 +1,9 @@
 # CoreScope Wiki
 * [Home][home]
-* [Installation](install)
+* [Installation][install]
 * [Configuration][config]
 * [Supported Features][features]
-* Applications Notes
-  * [Testing with CoreScope](appnote) 
+* [Application Note][appnote]
 
 [home]: https://github.com/softwareradiosystems/corescope/wiki
 [install]: https://github.com/softwareradiosystems/corescope/wiki/Installation
