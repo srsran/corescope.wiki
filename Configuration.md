@@ -1,4 +1,9 @@
-To configure CoreScope changes need to be made to the configuration
+The configuration of CoreScope is twofold. The gNodeB is configured 
+via the configuration file, while the UEs can be configured via runtime 
+via a Web API. Both steps are described in the following. 
+
+# gNodeB Configuration
+To configure CoreScope's gNodeB changes need to be made to the configuration
 file. The AMF, N1C and GTP addresses need to be changed, as well as the
 PLMN and TAC.
 
