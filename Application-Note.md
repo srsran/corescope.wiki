@@ -17,9 +17,11 @@ It\'s main use-cases are to:
 
 ## Introduction
 In this application note we will connect CoreScope to a 3rd-party 5G
-core, namely Open5GS, to exercise and test the core. We will do this
-without RF-hardware, and use Open5GS in a virtual environment. All of
-this will be done locally, on one machine.
+core, namely Open5GS, to exercise and test the core. We will use Open5GS 
+in a virtual environment. All of this will be done locally, on one machine.
+
+> Note: 
+> CoreScope has also been tested against Amarisfot and Free5GC cores. 
 
 ### Open5GS
 Details on how to download and install this VM and Open5GS can be found
