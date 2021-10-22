@@ -1,1 +1,0 @@
-CoreScope Wiki - [Code](https://github.com/srsran/CoreScope) - [Support](https://lists.srsran.com/mailman/listinfo/srsran-users) - [Product Page](https://www.srs.io/products/#SRS-Corescope)
