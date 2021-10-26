@@ -3,7 +3,7 @@ The application creates one or more UE with a stable data connection to a 5G cor
 
 Application:
 * gNodeB component with NGAP and GTPU
-  * Tested with Open5GS
+  * Tested with Open5GS, Amarisoft and Free5GC
 * multiple independent UE
   * Connecting to Core Network via gNodeB component
   * IP interface
@@ -27,5 +27,5 @@ Configuration:
 + `corescope.conf` Configure gNodeB parameters and general settings
 
 # Limitations 
-
-{TO DO}
+User Plane:
+* Only IPv4 is currently supported 
