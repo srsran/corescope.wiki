@@ -17,6 +17,7 @@ commands:
     mkdir build
     cd build
     cmake ..
+    make -j $(nproc)
     sudo make install 
 
 Once this is complete you will need the OAT++ [Swagger
@@ -28,7 +29,8 @@ downloaded and installed with the following commands:
     mkdir build
     cd build
     cmake ..
-    sudo make install
+    make -j $(nproc)
+    sudo make install 
 
 ## CoreScope Installation
 
