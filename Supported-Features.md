@@ -29,3 +29,6 @@ Configuration:
 # Limitations 
 User Plane:
 * Only IPv4 is currently supported 
+
+Network Slicing (Not supported yet):
+* SST = 1 and SD = 0 is the default configuration for PDU session requests
