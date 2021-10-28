@@ -16,6 +16,7 @@ commands:
     cd oatpp
     mkdir build
     cd build
+    git checkout 1.2.5
     cmake ..
     make -j $(nproc)
     sudo make install 
@@ -28,6 +29,7 @@ downloaded and installed with the following commands:
     cd oatpp-swagger
     mkdir build
     cd build
+    git checkout 1.2.5
     cmake ..
     make -j $(nproc)
     sudo make install 
