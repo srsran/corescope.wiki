@@ -5,8 +5,8 @@
 * [Supported Features][features]
 * [Application Note][appnote]
 
-[home]: https://github.com/softwareradiosystems/corescope/wiki
-[install]: https://github.com/softwareradiosystems/corescope/wiki/Installation
-[config]: https://github.com/softwareradiosystems/corescope/wiki/Configuration
-[features]: https://github.com/softwareradiosystems/corescope/wiki/Supported-Features
-[appnote]: https://github.com/softwareradiosystems/corescope/wiki/Application-Note
+[home]: corescope/wiki
+[install]: corescope/wiki/Installation
+[config]: corescope/wiki/Configuration
+[features]: corescope/wiki/Supported-Features
+[appnote]: corescope/wiki/Application-Note
