@@ -5,8 +5,8 @@
 * [Supported Features][features]
 * [Application Note][appnote]
 
-[home]: corescope/wiki
-[install]: corescope/wiki/Installation
-[config]: corescope/wiki/Configuration
-[features]: corescope/wiki/Supported-Features
-[appnote]: corescope/wiki/Application-Note
+[home]: https://github.com/srsran/corescope/wiki/
+[install]: https://github.com/srsran/corescope/wiki/Installation
+[config]: https://github.com/srsran/corescope/wiki/Configuration
+[features]: https://github.com/srsran/corescope/wiki/Supported-Features
+[appnote]: https://github.com/srsran/corescope/wiki/Application-Note
