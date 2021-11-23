@@ -51,7 +51,7 @@ CoreScope from within the build folder.
 
 To download and build CoreScope use the following commands:
 
-    git clone git@github.com:softwareradiosystems/corescope.git --recurse-submodules
+    git clone https://github.com/srsran/corescope.git --recurse-submodules
     cd corescope
     mkdir build
     cd build
